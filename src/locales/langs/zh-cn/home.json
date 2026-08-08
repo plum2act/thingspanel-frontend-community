@@ -1,0 +1,64 @@
+{
+  "greetingMorning": "早上好",
+  "greetingAfternoon": "下午好",
+  "greetingEvening": "晚上好",
+  "alarmHint": "今天有 {count} 个设备告警需要关注",
+  "noAlarmHint": "所有设备运行正常,无活跃告警",
+  "platformVersion": "v0.0.5",
+  "realtimeConnected": "实时连接",
+  "refresh": "刷新",
+  "kpi": {
+    "deviceTotal": "设备总数",
+    "online": "在线设备",
+    "offline": "离线设备",
+    "alarmDevice": "告警设备"
+  },
+  "kpiSub": {
+    "onlineRate": "在线率 {rate}%",
+    "needCheck": "需检查通讯",
+    "unhandled": "未处理告警",
+    "deviceTotalSub": "全部接入设备"
+  },
+  "trend": {
+    "title": "设备在线率趋势",
+    "currentRate": "当前在线率",
+    "online": "在线设备",
+    "offline": "离线设备",
+    "avgRate": "{range} 均值 {avg}%",
+    "updatedAt": "更新于 {time}",
+    "range1h": "1H",
+    "range6h": "6H",
+    "range24h": "24H",
+    "range7d": "7D"
+  },
+  "deviceFeed": {
+    "title": "设备实时遥测",
+    "subtitle": "最新上报",
+    "viewAll": "查看全部",
+    "online": "在线",
+    "offline": "离线",
+    "noData": "暂无设备数据"
+  },
+  "alarmFeed": {
+    "title": "活跃告警",
+    "viewAll": "告警中心",
+    "severityHigh": "严重",
+    "severityMid": "警告",
+    "severityLow": "提示",
+    "severityUnknown": "告警",
+    "noData": "暂无活跃告警"
+  },
+  "quickEntries": {
+    "title": "快捷入口",
+    "addDevice": "接入设备",
+    "addDeviceDesc": "新增设备 / 批量导入",
+    "deviceList": "设备列表",
+    "deviceListDesc": "查看 / 管理全部设备",
+    "visualization": "可视化大屏",
+    "visualizationDesc": "ThingsVis 大屏编辑",
+    "alarmCenter": "告警中心",
+    "alarmCenterDesc": "告警规则 / 处理记录",
+    "automation": "场景自动化",
+    "automationDesc": "联动规则 / 定时任务"
+  }
+}

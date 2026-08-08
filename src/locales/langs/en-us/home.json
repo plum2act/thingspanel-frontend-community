@@ -1,0 +1,64 @@
+{
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "alarmHint": "{count} device alarm(s) need attention today",
+  "noAlarmHint": "All devices are running normally, no active alarms",
+  "platformVersion": "v0.0.5",
+  "realtimeConnected": "Live",
+  "refresh": "Refresh",
+  "kpi": {
+    "deviceTotal": "Total Devices",
+    "online": "Online",
+    "offline": "Offline",
+    "alarmDevice": "Alarming Devices"
+  },
+  "kpiSub": {
+    "onlineRate": "Online rate {rate}%",
+    "needCheck": "Check connectivity",
+    "unhandled": "Unhandled alarms",
+    "deviceTotalSub": "All provisioned devices"
+  },
+  "trend": {
+    "title": "Device Online Rate Trend",
+    "currentRate": "Current online rate",
+    "online": "Online",
+    "offline": "Offline",
+    "avgRate": "{range} avg {avg}%",
+    "updatedAt": "Updated {time}",
+    "range1h": "1H",
+    "range6h": "6H",
+    "range24h": "24H",
+    "range7d": "7D"
+  },
+  "deviceFeed": {
+    "title": "Live Device Telemetry",
+    "subtitle": "Latest reports",
+    "viewAll": "View all",
+    "online": "Online",
+    "offline": "Offline",
+    "noData": "No device data"
+  },
+  "alarmFeed": {
+    "title": "Active Alarms",
+    "viewAll": "Alarm center",
+    "severityHigh": "Critical",
+    "severityMid": "Warning",
+    "severityLow": "Info",
+    "severityUnknown": "Alarm",
+    "noData": "No active alarms"
+  },
+  "quickEntries": {
+    "title": "Quick Access",
+    "addDevice": "Add Device",
+    "addDeviceDesc": "New device / bulk import",
+    "deviceList": "Device List",
+    "deviceListDesc": "View / manage all devices",
+    "visualization": "Visualization",
+    "visualizationDesc": "ThingsVis dashboard editor",
+    "alarmCenter": "Alarm Center",
+    "alarmCenterDesc": "Alarm rules / history",
+    "automation": "Scene Automation",
+    "automationDesc": "Linkage rules / scheduled tasks"
+  }
+}
