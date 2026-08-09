@@ -21,16 +21,25 @@ const deviceTemplateList = ref([] as any[])
 
 const getData = async () => {
   loading.value = true
-  const res = await getServiceList({
-    page: pagination.page as number,
-    ...queryParams
-  })
-  if (!res.error) {
-    deviceTemplateList.value = res.data.list
-    // eslint-disable-next-line require-atomic-updates
-    pagination.pageCount = Math.ceil(res.data.total / 12)
+  try {
+    const res = await getServiceList({
+      page: pagination.page as number,
+      ...queryParams
+    })
+    if (!res.error && res.data) {
+      deviceTemplateList.value = res.data.list ?? []
+      // eslint-disable-next-line require-atomic-updates
+      pagination.pageCount = Math.max(1, Math.ceil((res.data.total ?? 0) / 12))
+    } else {
+      deviceTemplateList.value = []
+      pagination.pageCount = 1
+    }
+  } catch {
+    deviceTemplateList.value = []
+    pagination.pageCount = 1
+  } finally {
+    loading.value = false
   }
-  loading.value = false
 }
 
 getData()
@@ -58,7 +67,12 @@ const handleRefresh = () => {
       <!-- 卡片视图 -->
       <template #card-view>
         <n-spin :show="loading">
-          <n-grid cols="1 s:2 m:3 l:4 xl:5 2xl:8" x-gap="18" y-gap="18" responsive="screen">
+          <n-empty
+            v-if="!loading && deviceTemplateList.length === 0"
+            description="暂无第三方接入服务"
+            class="service-empty"
+          />
+          <n-grid v-else cols="1 s:2 m:3 l:4 xl:5 2xl:8" x-gap="18" y-gap="18" responsive="screen">
             <n-gi v-for="item in deviceTemplateList" :key="item.id">
               <DevCardItem
                 :isStatus="false"
@@ -124,5 +138,8 @@ const handleRefresh = () => {
   align-items: center;
   justify-content: center;
   border-radius: 6px;
+}
+.service-empty {
+  padding: 80px 0;
 }
 </style>
