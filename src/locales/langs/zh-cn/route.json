@@ -4,6 +4,7 @@
   "route.500": "服务器错误",
   "route.login": "登录",
   "route.home": "首页",
+  "route.smart_park": "智慧园区驾驶舱",
   "route.user-center": "个人中心",
   "route.about": "关于",
   "route.function": "系统功能",
@@ -127,5 +128,6 @@
   "route.device_access": "服务访问",
   "route.walarm_arning-message": "警告消息",
   "route.test_panel-editor-v2": "新看板测试",
-  "route.iot-visualization-platform": "物联网可视化平台"
+  "route.iot-visualization-platform": "物联网可视化平台",
+  "route.management_system-mqtt": "MQTT 管理"
 }

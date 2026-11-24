@@ -262,9 +262,10 @@ export const useTabStore = defineStore(SetupStoreId.Tab, () => {
   }
 
   // cache tabs when page is closed or refreshed
-  useEventListener(window, 'beforeunload', () => {
-    cacheTabs()
-  })
+  // [yaems] 移除 beforeunload:触发 Chrome Permissions Policy [Violation] 警告
+  // useEventListener(window, 'beforeunload', () => {
+  //   cacheTabs()
+  // })
 
   return {
     /** All tabs */

@@ -226,6 +226,7 @@ const routeMap: RouteMap = {
   "management_role": "/management/role",
   "management_route": "/management/route",
   "management_setting": "/management/setting",
+  "management_system-mqtt": "/management/system-mqtt",
   "management_user": "/management/user",
   "multi-menu": "/multi-menu",
   "multi-menu_first": "/multi-menu/first",

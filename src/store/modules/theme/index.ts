@@ -111,9 +111,10 @@ export const useThemeStore = defineStore(SetupStoreId.Theme, () => {
   }
 
   // cache theme settings when page is closed or refreshed
-  useEventListener(window, 'beforeunload', () => {
-    cacheThemeSettings()
-  })
+  // [yaems] 移除 beforeunload:触发 Chrome Permissions Policy [Violation] 警告
+  // useEventListener(window, 'beforeunload', () => {
+  //   cacheThemeSettings()
+  // })
 
   // watch store
   scope.run(() => {

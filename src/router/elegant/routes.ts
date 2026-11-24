@@ -618,6 +618,15 @@ export const generatedRoutes: GeneratedRoute[] = [
         }
       },
       {
+        name: 'management_system-mqtt',
+        path: '/management/system-mqtt',
+        component: 'view.management_system-mqtt',
+        meta: {
+          title: 'management_system-mqtt',
+          i18nKey: 'route.management_system-mqtt'
+        }
+      },
+      {
         name: 'management_user',
         path: '/management/user',
         component: 'view.management_user',

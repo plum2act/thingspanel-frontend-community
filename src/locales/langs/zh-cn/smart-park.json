@@ -1,0 +1,121 @@
+{
+  "topbar": {
+    "title": "智慧园区电力设备运行数据分析管理平台",
+    "subtitle": "SMART PARK · POWER EQUIPMENT DATA ANALYTICS",
+    "demo": "示范园区：XX 科技产业园",
+    "transformers": "2 台配电变压器",
+    "feeders": "6 条低压出线",
+    "period": "统计周期",
+    "today": "今日",
+    "month": "本月",
+    "year": "本年",
+    "all": "全部（2 台）",
+    "refreshHint": "数据刷新：15s（实时量） / 5min（统计量）",
+    "allDevices": "全部设备"
+  },
+  "kpi": {
+    "trendDown": "较昨日 ↓",
+    "dataSource": "源",
+    "todayEnergy": "今日总用电量",
+    "todayPeakDemand": "今日高峰需量",
+    "realPower": "实时总有功功率",
+    "powerFactor": "综合功率因数",
+    "carbon": "今日碳排（电）",
+    "events": "今日告警/停电事件",
+    "occurAt": "发生 {time}"
+  },
+  "transformer": {
+    "title": "变压器运行概况",
+    "subtitle": "油浸变压器状态监测装置 ×2",
+    "oilTemp": "油温",
+    "pressure": "油箱压力",
+    "loadRate": "负载率"
+  },
+  "topology": {
+    "title": "园区供电路径与实时潮流",
+    "subtitle": "10kV 进线 → 变压器 → 0.4kV 出线",
+    "tenKvIn": "10kV 进线",
+    "busLow": "0.4kV 低压母线",
+    "f1": "F1 综合楼",
+    "f2": "F2 车间",
+    "f3": "F3 充电桩",
+    "f4": "F4 空调",
+    "f5": "F5 照明",
+    "f6": "F6 备用",
+    "powerOff": "停电",
+    "overload": "过载",
+    "normal": "正常"
+  },
+  "loadRank": {
+    "title": "低压分路实时负荷排名",
+    "subtitle": "低压面板式电流模块 ×6"
+  },
+  "trend24h": {
+    "title": "今日 24h 用电趋势（总）",
+    "subtitle": "曲线来源：分时电能增量累加",
+    "kwh": "kWh",
+    "updatedAt": "更新于 {time}"
+  },
+  "feeShare": {
+    "title": "分路用电占比 / 峰谷构成",
+    "subtitle": "费率电能对比",
+    "peak": "尖",
+    "sharp": "峰",
+    "flat": "平",
+    "valley": "谷",
+    "feederShare": "分路占比"
+  },
+  "eventLog": {
+    "title": "最新告警 / 事件（滚动）",
+    "subtitle": "点击进入告警中心",
+    "time": "时间",
+    "source": "来源",
+    "content": "内容",
+    "level": "级别",
+    "alarmOverload": "过载长延时告警",
+    "alarmPowerOff": "停电事件（失电上报）",
+    "alarmOilTemp": "油温高预警",
+    "alarmResidual": "剩余电流越限",
+    "alarmUnbalance": "三相电流不平衡",
+    "levelAbnormal": "异常",
+    "levelFault": "故障",
+    "levelPowerOff": "停电",
+    "levelWarning": "预警"
+  },
+  "demand": {
+    "title": "变压器需量查询",
+    "subtitle": "15min 滑差窗口",
+    "tfLabel": "变压器",
+    "tf1Label": "1# 变压器 630kVA",
+    "tf2Label": "2# 变压器 800kVA",
+    "threshold70": "黄色预警阈值 70%",
+    "monthMaxDemand": "本月最大有功需量",
+    "currentP": "当前有功需量",
+    "currentQ": "当前无功需量",
+    "currentS": "当前视在需量",
+    "utilization": "需量利用率",
+    "kw": "kW",
+    "kvar": "kvar",
+    "kva": "kVA",
+    "%": "%"
+  },
+  "footer": {
+    "designNote": "① 数据来源与计算公式说明",
+    "dataChain": "数据采集链路",
+    "device": "设备",
+    "comm": "通信方式",
+    "protocol": "协议/寄存器",
+    "period": "采集周期建议",
+    "device1": "低压面板式电流模块（每条低压出线 + 变压器总进线各 1 台）",
+    "comm1": "RS-485 → 智能台区终端；或宽带载波",
+    "proto1": "Modbus-RTU 功能码 03H；DL/T645-2007",
+    "period1": "遥测 15s；电能 5min；事件即时上送",
+    "device2": "油浸变压器状态监测装置（每台变压器 1 台）",
+    "comm2": "RS-485 → 智能台区终端",
+    "proto2": "Modbus-RTU；DL/T645 B0-8B-01~05",
+    "period2": "油温/压力 60s；状态变位即时"
+  },
+  "common": {
+    "na": "NA"
+  }
+}

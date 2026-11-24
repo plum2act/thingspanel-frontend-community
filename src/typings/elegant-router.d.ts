@@ -82,6 +82,7 @@ declare module "@elegant-router/types" {
     "management_role": "/management/role";
     "management_route": "/management/route";
     "management_setting": "/management/setting";
+    "management_system-mqtt": "/management/system-mqtt";
     "management_user": "/management/user";
     "multi-menu": "/multi-menu";
     "multi-menu_first": "/multi-menu/first";
@@ -239,6 +240,7 @@ declare module "@elegant-router/types" {
     | "management_role"
     | "management_route"
     | "management_setting"
+    | "management_system-mqtt"
     | "management_user"
     | "multi-menu_first_child"
     | "multi-menu_second_child_home"

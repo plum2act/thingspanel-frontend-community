@@ -4,6 +4,7 @@
   "route.500": "Server Error",
   "route.login": "Login",
   "route.home": "Home",
+  "route.smart_park": "Smart Park Cockpit",
   "route.user-center": "User Center",
   "route.about": "About",
   "route.function": "System Function",
@@ -138,5 +139,6 @@
   "route.device_new-device-template_template-details": "Model Details (New)",
   "route.device_new-device-template_template-details_editor": "Edit Model (New)",
   "route.device_new-device-template_template-details_viewer": "View Model (New)",
-  "route.test_category-test": "Category Test"
+  "route.test_category-test": "Category Test",
+  "route.management_system-mqtt": "MQTT Management"
 }

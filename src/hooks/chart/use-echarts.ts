@@ -161,6 +161,11 @@ export function useEcharts<T extends ECOption>(optionsFactory: () => T, hooks: C
       chart.setOption({ ...chartOptions, backgroundColor: 'transparent' })
 
       await onRender?.(chart)
+
+      // [yaems] 首次渲染完成后立即调 onUpdated(hideLoading)。
+      // 否则 onUpdated 只在 updateOptions() 调用时才执行,loading 会卡死。
+      // 调用方拿到 chart! 可能为 null(use-echarts init 失败),用可选链兜底
+      if (chart) await onUpdated?.(chart)
     }
   }
 

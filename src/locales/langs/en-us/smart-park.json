@@ -1,0 +1,121 @@
+{
+  "topbar": {
+    "title": "Smart Park Power Equipment Data Analytics Platform",
+    "subtitle": "SMART PARK · POWER EQUIPMENT DATA ANALYTICS",
+    "demo": "Demo Park: XX Tech Industrial Park",
+    "transformers": "2 Distribution Transformers",
+    "feeders": "6 LV Feeders",
+    "period": "Period",
+    "today": "Today",
+    "month": "This Month",
+    "year": "This Year",
+    "all": "All (2)",
+    "refreshHint": "Refresh: 15s (real-time) / 5min (statistical)",
+    "allDevices": "All Devices"
+  },
+  "kpi": {
+    "trendDown": "vs Yesterday ↓",
+    "dataSource": "Src",
+    "todayEnergy": "Today's Energy",
+    "todayPeakDemand": "Today's Peak Demand",
+    "realPower": "Real-Time Total Active Power",
+    "powerFactor": "Power Factor",
+    "carbon": "Today's Carbon Emission",
+    "events": "Today's Alarms / Outages",
+    "occurAt": "at {time}"
+  },
+  "transformer": {
+    "title": "Transformer Operating Status",
+    "subtitle": "Oil-Immersed Transformer Monitor ×2",
+    "oilTemp": "Oil Temp",
+    "pressure": "Tank Pressure",
+    "loadRate": "Load Rate"
+  },
+  "topology": {
+    "title": "Park Power Path & Real-Time Load Flow",
+    "subtitle": "10kV Incoming → Transformer → 0.4kV Outgoing",
+    "tenKvIn": "10kV Incoming",
+    "busLow": "0.4kV LV Bus",
+    "f1": "F1 Building",
+    "f2": "F2 Workshop",
+    "f3": "F3 EV Charger",
+    "f4": "F4 HVAC",
+    "f5": "F5 Lighting",
+    "f6": "F6 Spare",
+    "powerOff": "OFF",
+    "overload": "OL",
+    "normal": "OK"
+  },
+  "loadRank": {
+    "title": "LV Feeder Real-Time Load Ranking",
+    "subtitle": "LV Panel Current Module ×6"
+  },
+  "trend24h": {
+    "title": "Today's 24h Energy Trend",
+    "subtitle": "Source: hourly energy increment",
+    "kwh": "kWh",
+    "updatedAt": "Updated {time}"
+  },
+  "feeShare": {
+    "title": "Feeder Energy Share / TOU Composition",
+    "subtitle": "TOU Energy Comparison",
+    "peak": "Peak",
+    "sharp": "Sharp",
+    "flat": "Flat",
+    "valley": "Valley",
+    "feederShare": "Feeder Share"
+  },
+  "eventLog": {
+    "title": "Latest Alarms / Events",
+    "subtitle": "Click to view alarm center",
+    "time": "Time",
+    "source": "Source",
+    "content": "Content",
+    "level": "Level",
+    "alarmOverload": "Overload long-delay alarm",
+    "alarmPowerOff": "Power-off event (loss-of-voltage)",
+    "alarmOilTemp": "Oil temp high warning",
+    "alarmResidual": "Residual current over limit",
+    "alarmUnbalance": "3-phase current unbalance",
+    "levelAbnormal": "Abnormal",
+    "levelFault": "Fault",
+    "levelPowerOff": "PowerOff",
+    "levelWarning": "Warning"
+  },
+  "demand": {
+    "title": "Transformer Demand Query",
+    "subtitle": "15-min sliding window",
+    "tfLabel": "Transformer",
+    "tf1Label": "1# Transformer 630kVA",
+    "tf2Label": "2# Transformer 800kVA",
+    "threshold70": "Yellow threshold 70%",
+    "monthMaxDemand": "Month Max Active Demand",
+    "currentP": "Current Active Demand",
+    "currentQ": "Current Reactive Demand",
+    "currentS": "Current Apparent Demand",
+    "utilization": "Demand Utilization",
+    "kw": "kW",
+    "kvar": "kvar",
+    "kva": "kVA",
+    "%": "%"
+  },
+  "footer": {
+    "designNote": "① Data Source & Formulas",
+    "dataChain": "Data Acquisition Chain",
+    "device": "Device",
+    "comm": "Comm",
+    "protocol": "Protocol/Register",
+    "period": "Sampling Period",
+    "device1": "LV Panel Current Module (1 per feeder + 1 per transformer incoming)",
+    "comm1": "RS-485 → Smart DTU; or broadband PLC",
+    "proto1": "Modbus-RTU FC 03H; DL/T645-2007",
+    "period1": "Telemetry 15s; Energy 5min; Events instant",
+    "device2": "Oil-Immersed Transformer Monitor (1 per transformer)",
+    "comm2": "RS-485 → Smart DTU",
+    "proto2": "Modbus-RTU; DL/T645 B0-8B-01~05",
+    "period2": "Oil temp/pressure 60s; Status change instant"
+  },
+  "common": {
+    "na": "NA"
+  }
+}

@@ -169,8 +169,14 @@ export const useAuthStore = defineStore(SetupStoreId.Auth, () => {
     return { loop: false, info }
   }
   async function requestLogout() {
-    await logout()
-    resetStore()
+    // [yaems] 登出接口失败(后端不可达)也必须清本地 token 跳登录页
+    try {
+      await logout()
+    } catch (e) {
+      // 静默:本地清理优先
+    } finally {
+      resetStore()
+    }
   }
 
   return {
