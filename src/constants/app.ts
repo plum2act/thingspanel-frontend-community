@@ -1,5 +1,8 @@
 import { transformRecordToOption } from '@/utils/common4'
 
+// yaems 产品语义化版本(major.minor.patch),发版时手动递增;首页页脚 copyright 展示用
+export const APP_VERSION = 'v0.1.0'
+
 export const themeSchemaRecord: Record<UnionKey.ThemeScheme, App.I18n.I18nKey> = {
   light: 'theme.themeSchema.light',
   dark: 'theme.themeSchema.dark',
