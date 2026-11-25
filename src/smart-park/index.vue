@@ -10,14 +10,24 @@ import SpFeederBar from './modules/sp-feeder-bar.vue'
 import SpTrend    from './modules/sp-trend.vue'
 import SpFeePie   from './modules/sp-fee-pie.vue'
 import SpEventLog from './modules/sp-event-log.vue'
-import SpDemand   from './modules/sp-demand.vue'
 import SpFooter   from './modules/sp-footer.vue'
 
+import SpScreen2  from './modules/sp-screen2.vue'
+import SpScreen3  from './modules/sp-screen3.vue'
+import SpScreen4  from './modules/sp-screen4.vue'
+import SpScreen5  from './modules/sp-screen5.vue'
+import SpScreen6  from './modules/sp-screen6.vue'
+import SpScreen7  from './modules/sp-screen7.vue'
+import SpScreen8  from './modules/sp-screen8.vue'
+import SpScreen9  from './modules/sp-screen9.vue'
+import SpScreen10 from './modules/sp-screen10.vue'
+
 import { createSpState, refreshSpData, setSelectedDevice, SP_STATE_KEY } from './sp-data'
+import './sp-style.scss'
 
 defineOptions({ name: 'SmartParkPopup' })
 
-// ===== 数据层:全部指标走后端 API,取不到显示 NA =====
+// ===== 数据层:S1 指标走后端 API,取不到显示 NA;S2~S10 为设计稿示范数据 =====
 const spState = createSpState()
 provide(SP_STATE_KEY, spState)
 
@@ -50,10 +60,62 @@ function setPeriod(p: 'today' | 'month' | 'year') { period.value = p }
 function onDeviceChange(e: Event) {
   setSelectedDevice(spState, (e.target as HTMLSelectElement).value)
 }
+
+// ===== 左侧导航:滚动高亮当前屏(设计稿 nav 交互) =====
+const NAV_ITEMS = [
+  { id: 'sp-s1', num: '01', grp: '总 览', label: '园区总览大屏' },
+  { id: 'sp-s2', num: '02', grp: '配电监控', label: '0.4kV 配电系统图' },
+  { id: 'sp-s3', num: '03', grp: '配电监控', label: '分路电能量计量' },
+  { id: 'sp-s4', num: '04', grp: '配电监控', label: '变压器需量查询' },
+  { id: 'sp-s5', num: '05', grp: '配电监控', label: '能耗管理查询分析' },
+  { id: 'sp-s6', num: '06', grp: '告警感知', label: '分路故障告警' },
+  { id: 'sp-s7', num: '07', grp: '告警感知', label: '停电主动感知' },
+  { id: 'sp-s8', num: '08', grp: '变压器监测', label: '运行状态监测' },
+  { id: 'sp-s9', num: '09', grp: '变压器监测', label: '历史数据查询' },
+  { id: 'sp-s10', num: '10', grp: '开发参考', label: '数据架构与公式总表' }
+]
+const activeScreen = ref('sp-s1')
+let scrollTimer: ReturnType<typeof setTimeout> | null = null
+
+function onScroll() {
+  if (scrollTimer) return
+  scrollTimer = setTimeout(() => {
+    scrollTimer = null
+    const screens = document.querySelectorAll<HTMLElement>('.sp-screen')
+    const y = window.scrollY + 140
+    let cur = screens[0]?.id ?? 'sp-s1'
+    screens.forEach(s => { if (s.offsetTop <= y) cur = s.id })
+    activeScreen.value = cur
+  }, 60)
+}
+function jumpTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
   <div class="sp-root">
+    <!-- =============== 左侧导航(设计稿 #nav) =============== -->
+    <nav class="sp-nav">
+      <template
+        v-for="(item, idx) in NAV_ITEMS"
+        :key="item.id"
+      >
+        <div
+          v-if="idx === 0 || NAV_ITEMS[idx - 1].grp !== item.grp"
+          class="sp-nav-grp"
+        >{{ item.grp }}</div>
+        <a
+          :class="{ on: activeScreen === item.id }"
+          @click="jumpTo(item.id)"
+        >
+          <span class="sp-num">{{ item.num }}</span>{{ item.label }}
+        </a>
+      </template>
+    </nav>
+
     <!-- =============== 顶部栏 =============== -->
     <header class="sp-topbar">
       <div class="sp-logo">
@@ -98,133 +160,146 @@ function onDeviceChange(e: Event) {
       </div>
     </header>
 
-    <!-- =============== 工具栏 =============== -->
-    <div class="sp-toolbar">
-      <span class="sp-pill">
-        {{ $t('smartPark.topbar.demo') }} · {{ $t('smartPark.topbar.transformers') }} · {{ $t('smartPark.topbar.feeders') }}
-      </span>
-
-      <label>{{ $t('smartPark.topbar.period') }}</label>
-      <select
-        class="sp-sel"
-        :value="period"
-        @change="setPeriod(($event.target as HTMLSelectElement).value as 'today' | 'month' | 'year')"
+    <div class="sp-main-with-nav">
+      <!-- =============== S1: 园区电力设备运行总览大屏 =============== -->
+      <section
+        id="sp-s1"
+        class="sp-screen"
       >
-        <option value="today">{{ $t('smartPark.topbar.today') }}</option>
-        <option value="month">{{ $t('smartPark.topbar.month') }}</option>
-        <option value="year">{{ $t('smartPark.topbar.year') }}</option>
-      </select>
+        <div class="sp-screen-hd">
+          <span class="sp-no">01</span>
+          <h2>园区电力设备运行总览大屏</h2>
+          <span class="sp-tip">驾驶舱级一屏总览：供电概况 / 变压器状态 / 低压分路负荷 / 告警与停电事件</span>
+        </div>
 
-      <label>{{ $t('smartPark.demand.tfLabel') }}</label>
-      <select
-        class="sp-sel"
-        :value="spState.selectedDevice"
-        @change="onDeviceChange"
-      >
-        <option value="">{{ $t('smartPark.topbar.allDevices') }}</option>
-        <option
-          v-for="d in spState.deviceOptions"
-          :key="d.id"
-          :value="d.id"
-        >
-          {{ d.name }}{{ d.isTf ? '（变压器）' : '' }}{{ d.online ? '' : ' · 离线' }}
-        </option>
-      </select>
+        <div class="sp-toolbar">
+          <span class="sp-pill">
+            {{ $t('smartPark.topbar.demo') }} · {{ $t('smartPark.topbar.transformers') }} · {{ $t('smartPark.topbar.feeders') }}
+          </span>
 
-      <span
-        v-if="spState.updatedAt"
-        class="sp-updated"
-      >{{ $t('smartPark.trend24h.updatedAt', { time: spState.updatedAt }) }}</span>
+          <label>{{ $t('smartPark.topbar.period') }}</label>
+          <select
+            class="sp-sel"
+            :value="period"
+            @change="setPeriod(($event.target as HTMLSelectElement).value as 'today' | 'month' | 'year')"
+          >
+            <option value="today">{{ $t('smartPark.topbar.today') }}</option>
+            <option value="month">{{ $t('smartPark.topbar.month') }}</option>
+            <option value="year">{{ $t('smartPark.topbar.year') }}</option>
+          </select>
+
+          <label>{{ $t('smartPark.demand.tfLabel') }}</label>
+          <select
+            class="sp-sel"
+            :value="spState.selectedDevice"
+            @change="onDeviceChange"
+          >
+            <option value="">{{ $t('smartPark.topbar.allDevices') }}</option>
+            <option
+              v-for="d in spState.deviceOptions"
+              :key="d.id"
+              :value="d.id"
+            >
+              {{ d.name }}{{ d.isTf ? '（变压器）' : '' }}{{ d.online ? '' : ' · 离线' }}
+            </option>
+          </select>
+
+          <span
+            v-if="spState.updatedAt"
+            class="sp-updated"
+          >{{ $t('smartPark.trend24h.updatedAt', { time: spState.updatedAt }) }}</span>
+          <span class="sp-updated">数据刷新：15s（实时量） / 5min（统计量）</span>
+        </div>
+
+        <!-- KPI 行 -->
+        <SpKpi />
+
+        <!-- 主体三行 -->
+        <div class="sp-row sp-row-3">
+          <div class="sp-panel">
+            <div class="sp-panel-hd">
+              <span class="sp-bar" />{{ $t('smartPark.transformer.title') }}
+              <span class="sp-rt">{{ $t('smartPark.transformer.subtitle') }}</span>
+            </div>
+            <div class="sp-panel-bd sp-h-260">
+              <SpTfPie />
+            </div>
+          </div>
+
+          <div class="sp-panel">
+            <div class="sp-panel-hd">
+              <span class="sp-bar" />{{ $t('smartPark.topology.title') }}
+              <span class="sp-rt">{{ $t('smartPark.topology.subtitle') }}</span>
+            </div>
+            <div class="sp-panel-bd sp-h-260">
+              <SpTopology />
+            </div>
+          </div>
+
+          <div class="sp-panel">
+            <div class="sp-panel-hd">
+              <span class="sp-bar" />{{ $t('smartPark.loadRank.title') }}
+              <span class="sp-rt">{{ $t('smartPark.loadRank.subtitle') }}</span>
+            </div>
+            <div class="sp-panel-bd sp-h-260">
+              <SpFeederBar />
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-row sp-row-3-tight">
+          <div class="sp-panel">
+            <div class="sp-panel-hd">
+              <span class="sp-bar" />{{ $t('smartPark.trend24h.title') }}
+              <span class="sp-rt">{{ $t('smartPark.trend24h.subtitle') }}</span>
+            </div>
+            <div class="sp-panel-bd sp-h-200">
+              <SpTrend />
+            </div>
+          </div>
+
+          <div class="sp-panel">
+            <div class="sp-panel-hd">
+              <span class="sp-bar" />{{ $t('smartPark.feeShare.title') }}
+              <span class="sp-rt">{{ $t('smartPark.feeShare.subtitle') }}</span>
+            </div>
+            <div class="sp-panel-bd sp-h-200">
+              <SpFeePie />
+            </div>
+          </div>
+
+          <div class="sp-panel">
+            <div class="sp-panel-hd">
+              <span class="sp-bar" />{{ $t('smartPark.eventLog.title') }}
+              <span class="sp-rt">{{ $t('smartPark.eventLog.subtitle') }}</span>
+            </div>
+            <div class="sp-panel-bd sp-h-200">
+              <SpEventLog />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============== S2 ~ S10 =============== -->
+      <SpScreen2 />
+      <SpScreen3 />
+      <SpScreen4 />
+      <SpScreen5 />
+      <SpScreen6 />
+      <SpScreen7 />
+      <SpScreen8 />
+      <SpScreen9 />
+      <SpScreen10 />
+
+      <!-- =============== 页脚 =============== -->
+      <SpFooter />
     </div>
-
-    <!-- =============== S1: 6 KPI 行 =============== -->
-    <SpKpi />
-
-    <!-- =============== S1 第二行:变压器饼图 + 园区拓扑 + 分路负荷柱图 =============== -->
-    <div class="sp-row sp-row-3">
-      <div class="sp-panel">
-        <div class="sp-panel-hd">
-          <span class="sp-bar" />{{ $t('smartPark.transformer.title') }}
-          <span class="sp-rt">{{ $t('smartPark.transformer.subtitle') }}</span>
-        </div>
-        <div class="sp-panel-bd sp-h-260">
-          <SpTfPie />
-        </div>
-      </div>
-
-      <div class="sp-panel">
-        <div class="sp-panel-hd">
-          <span class="sp-bar" />{{ $t('smartPark.topology.title') }}
-          <span class="sp-rt">{{ $t('smartPark.topology.subtitle') }}</span>
-        </div>
-        <div class="sp-panel-bd sp-h-260">
-          <SpTopology />
-        </div>
-      </div>
-
-      <div class="sp-panel">
-        <div class="sp-panel-hd">
-          <span class="sp-bar" />{{ $t('smartPark.loadRank.title') }}
-          <span class="sp-rt">{{ $t('smartPark.loadRank.subtitle') }}</span>
-        </div>
-        <div class="sp-panel-bd sp-h-260">
-          <SpFeederBar />
-        </div>
-      </div>
-    </div>
-
-    <!-- =============== S1 第三行:24h 趋势 + 峰谷/分路占比 + 事件滚动 =============== -->
-    <div class="sp-row sp-row-3-tight">
-      <div class="sp-panel">
-        <div class="sp-panel-hd">
-          <span class="sp-bar" />{{ $t('smartPark.trend24h.title') }}
-          <span class="sp-rt">{{ $t('smartPark.trend24h.subtitle') }}</span>
-        </div>
-        <div class="sp-panel-bd sp-h-200">
-          <SpTrend />
-        </div>
-      </div>
-
-      <div class="sp-panel">
-        <div class="sp-panel-hd">
-          <span class="sp-bar" />{{ $t('smartPark.feeShare.title') }}
-          <span class="sp-rt">{{ $t('smartPark.feeShare.subtitle') }}</span>
-        </div>
-        <div class="sp-panel-bd sp-h-200">
-          <SpFeePie />
-        </div>
-      </div>
-
-      <div class="sp-panel">
-        <div class="sp-panel-hd">
-          <span class="sp-bar" />{{ $t('smartPark.eventLog.title') }}
-          <span class="sp-rt">{{ $t('smartPark.eventLog.subtitle') }}</span>
-        </div>
-        <div class="sp-panel-bd sp-h-200">
-          <SpEventLog />
-        </div>
-      </div>
-    </div>
-
-    <!-- =============== S4: 变压器需量查询 =============== -->
-    <div class="sp-panel">
-      <div class="sp-panel-hd">
-        <span class="sp-bar" />{{ $t('smartPark.demand.title') }}
-        <span class="sp-rt">{{ $t('smartPark.demand.subtitle') }}</span>
-      </div>
-      <div class="sp-panel-bd">
-        <SpDemand />
-      </div>
-    </div>
-
-    <!-- =============== 折叠:数据来源说明 =============== -->
-    <SpFooter />
   </div>
 </template>
 
 <style lang="scss">
 /* ============================================================
-   智慧园区电力驾驶舱 — 深色科技大屏
+   智慧园区电力驾驶舱 — 深色科技大屏(全局类,子屏组件共用)
    ============================================================ */
 .sp-root {
   min-height: 100%;
@@ -236,8 +311,6 @@ function onDeviceChange(e: Event) {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-width: 1600px;
-  margin: 0 auto;
 }
 
 /* ===== 顶部栏 ===== */
@@ -275,6 +348,7 @@ function onDeviceChange(e: Event) {
   background: rgba(8, 24, 56, 0.75);
   border: 1px solid #123c74;
   border-radius: 8px;
+  margin-bottom: 12px;
 }
 .sp-pill {
   display: inline-block; padding: 2px 10px; border-radius: 12px;
@@ -334,18 +408,18 @@ function onDeviceChange(e: Event) {
 }
 
 /* ===== 行布局 ===== */
-.sp-row { display: grid; gap: 12px; }
+.sp-row { display: grid; gap: 12px; margin-bottom: 12px; }
 .sp-row-3 { grid-template-columns: 26% 48% 26%; }
 .sp-row-3-tight { grid-template-columns: 32% 36% 32%; }
 
 @media (max-width: 1280px) {
   .sp-row-3, .sp-row-3-tight { grid-template-columns: 1fr 1fr; }
   .sp-row-3 > :last-child, .sp-row-3-tight > :last-child { grid-column: 1 / -1; }
+  .sp-logo { min-width: 0; }
+  .sp-meta { gap: 8px; flex-wrap: wrap; }
 }
 @media (max-width: 768px) {
   .sp-row-3, .sp-row-3-tight { grid-template-columns: 1fr; }
-  .sp-logo { min-width: 0; }
-  .sp-meta { gap: 8px; flex-wrap: wrap; }
 }
 </style>
 
