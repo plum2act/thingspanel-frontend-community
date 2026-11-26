@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S8_KPIS, S8_PARAM_ROWS, S8_TREND } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen8' })
 
 const AX = {
@@ -78,16 +80,9 @@ const { domRef: trendDom } = useEcharts(() => ({
 
     <div class="sp-toolbar">
       <label>变压器</label>
-      <select class="sp-sel">
-        <option>1# 变压器 S11-630kVA</option>
-        <option>2# 变压器 S13-800kVA</option>
-      </select>
+      <SpSelect :options="['1# 变压器 S11-630kVA', '2# 变压器 S13-800kVA']" />
       <label>刷新</label>
-      <select class="sp-sel">
-        <option>15s</option>
-        <option>30s</option>
-        <option>60s</option>
-      </select>
+      <SpSelect :options="['15s', '30s', '60s']" />
       <button class="sp-btn">召测实时数据</button>
       <button class="sp-btn ghost">设置保护定值</button>
       <span class="sp-tip-r">油温/压力/油位状态：Modbus 0~5 / 200~206；DL/T645 B0-8B-01~05</span>

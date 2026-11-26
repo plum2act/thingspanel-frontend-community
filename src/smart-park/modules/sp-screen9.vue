@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S9_DETAIL_ROWS, S9_EVENT_ROWS, S9_HIST } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen9' })
 
 const AX = {
@@ -49,18 +51,9 @@ const { domRef } = useEcharts(() => ({
 
     <div class="sp-toolbar">
       <label>变压器</label>
-      <select class="sp-sel">
-        <option>1# 变压器</option>
-        <option>2# 变压器</option>
-      </select>
+      <SpSelect :options="['1# 变压器', '2# 变压器']" />
       <label>查询项</label>
-      <select class="sp-sel">
-        <option value="oilT">油顶温度</option>
-        <option value="oilP">油箱压力</option>
-        <option value="oilL">油位状态</option>
-        <option value="load">负载率</option>
-        <option value="alarm">告警状态字</option>
-      </select>
+      <SpSelect :options="['油顶温度', '油箱压力', '油位状态', '负载率', '告警状态字']" />
       <label>开始</label>
       <input
         type="datetime-local"

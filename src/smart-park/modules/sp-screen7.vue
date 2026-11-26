@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S7_CURVE, S7_KPIS, S7_OUTAGE_ROWS } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen7' })
 
 const AX = {
@@ -46,12 +48,7 @@ const { domRef } = useEcharts(() => ({
 
     <div class="sp-toolbar">
       <label>停电类型</label>
-      <select class="sp-sel">
-        <option>全部</option>
-        <option>计划停电</option>
-        <option>故障停电</option>
-        <option>瞬间闪断</option>
-      </select>
+      <SpSelect :options="['全部', '计划停电', '故障停电', '瞬间闪断']" />
       <label>时间</label>
       <input
         type="date"

@@ -11,6 +11,8 @@ import SpTrend    from './modules/sp-trend.vue'
 import SpFeePie   from './modules/sp-fee-pie.vue'
 import SpEventLog from './modules/sp-event-log.vue'
 import SpFooter   from './modules/sp-footer.vue'
+import SpClock    from './modules/sp-clock.vue'
+import SpSelect   from './modules/sp-select.vue'
 
 import SpScreen2  from './modules/sp-screen2.vue'
 import SpScreen3  from './modules/sp-screen3.vue'
@@ -40,25 +42,17 @@ async function refreshAll() {
 // 30s 自动刷新
 useIntervalFn(refreshAll, 30_000)
 
-// 时钟(每 1s 刷新)
-const now = ref(new Date())
-let timer: ReturnType<typeof setInterval> | null = null
-onMounted(() => {
-  timer = setInterval(() => { now.value = new Date() }, 1000)
-  refreshAll()
-})
-onBeforeUnmount(() => { if (timer) clearInterval(timer) })
+onMounted(() => { refreshAll() })
 
-function pad(n: number) { return String(n).padStart(2, '0') }
-const clock = () => `${now.value.getFullYear()}-${pad(now.value.getMonth() + 1)}-${pad(now.value.getDate())} ${pad(now.value.getHours())}:${pad(now.value.getMinutes())}:${pad(now.value.getSeconds())}`
-
-// 当前周期
+// 当前周期(SpSelect 中文标签 ↔ 内部值映射)
 const period = ref<'today' | 'month' | 'year'>('today')
-function setPeriod(p: 'today' | 'month' | 'year') { period.value = p }
+const PERIOD_LABELS = ['今日', '本月', '本年']
+const PERIOD_VALUES = ['today', 'month', 'year']
+function setPeriod(v: string) { period.value = v as 'today' | 'month' | 'year' }
 
 // 变压器/设备选择:下拉为后端实际设备,选中后指标按设备重算
-function onDeviceChange(e: Event) {
-  setSelectedDevice(spState, (e.target as HTMLSelectElement).value)
+function onDeviceChange(deviceId: string) {
+  setSelectedDevice(spState, deviceId)
 }
 
 // ===== 左侧导航:滚动高亮当前屏(设计稿 nav 交互) =====
@@ -156,7 +150,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <span class="sp-meta-item">
           <span class="sp-dot live" />{{ $t('smartPark.topbar.refreshHint') }}
         </span>
-        <span class="sp-clock">{{ clock() }}</span>
+        <SpClock />
       </div>
     </header>
 
@@ -178,31 +172,19 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           </span>
 
           <label>{{ $t('smartPark.topbar.period') }}</label>
-          <select
-            class="sp-sel"
-            :value="period"
-            @change="setPeriod(($event.target as HTMLSelectElement).value as 'today' | 'month' | 'year')"
-          >
-            <option value="today">{{ $t('smartPark.topbar.today') }}</option>
-            <option value="month">{{ $t('smartPark.topbar.month') }}</option>
-            <option value="year">{{ $t('smartPark.topbar.year') }}</option>
-          </select>
+          <SpSelect
+            :options="PERIOD_LABELS"
+            :values="PERIOD_VALUES"
+            :model-value="period"
+            @update:model-value="setPeriod"
+          />
 
           <label>{{ $t('smartPark.demand.tfLabel') }}</label>
-          <select
-            class="sp-sel"
-            :value="spState.selectedDevice"
-            @change="onDeviceChange"
-          >
-            <option value="">{{ $t('smartPark.topbar.allDevices') }}</option>
-            <option
-              v-for="d in spState.deviceOptions"
-              :key="d.id"
-              :value="d.id"
-            >
-              {{ d.name }}{{ d.isTf ? '（变压器）' : '' }}{{ d.online ? '' : ' · 离线' }}
-            </option>
-          </select>
+          <SpSelect
+            :options="[$t('smartPark.topbar.allDevices'), ...spState.deviceOptions.map(d => `${d.name}${d.isTf ? '（变压器）' : ''}${d.online ? '' : ' · 离线'}`)]"
+            :values="['', ...spState.deviceOptions.map(d => d.id)]"
+            @update:model-value="onDeviceChange"
+          />
 
           <span
             v-if="spState.updatedAt"
@@ -365,13 +347,14 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .sp-updated { margin-left: auto; font-size: 11px; color: #6f93c6; }
 
 /* ===== 面板基类 ===== */
+/* [yaems] 不加 backdrop-filter:几十个大面板全开 GPU 模糊,时钟每秒触发
+   全页合成重采样导致"每秒闪烁"且耗性能;视觉差异可忽略 */
 .sp-panel {
   position: relative;
   background: rgba(13, 39, 85, 0.55);
   border: 1px solid #123c74;
   border-radius: 10px;
   overflow: hidden;
-  backdrop-filter: blur(6px);
   display: flex; flex-direction: column;
 }
 .sp-panel::before {

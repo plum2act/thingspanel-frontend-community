@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S4_CURVE, S4_DETAIL_ROWS, S4_KPIS } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen4' })
 
 const AX = {
@@ -40,10 +42,7 @@ const { domRef } = useEcharts(() => ({
 
     <div class="sp-toolbar">
       <label>变压器</label>
-      <select class="sp-sel">
-        <option>1# 变压器 630kVA</option>
-        <option>2# 变压器 800kVA</option>
-      </select>
+      <SpSelect :options="['1# 变压器 630kVA', '2# 变压器 800kVA']" />
       <label>日期</label>
       <input
         type="date"
@@ -51,11 +50,7 @@ const { domRef } = useEcharts(() => ({
         value="2026-08-30"
       >
       <label>滑差窗口</label>
-      <select class="sp-sel">
-        <option>15 分钟（标准）</option>
-        <option>30 分钟</option>
-        <option>60 分钟</option>
-      </select>
+      <SpSelect :options="['15 分钟（标准）', '30 分钟', '60 分钟']" />
       <button class="sp-btn">查询需量</button>
       <button class="sp-btn ghost">生成需量报表</button>
       <span class="sp-tip-r">需量上限建议设为变压器额定容量的 70%（黄色预警）/ 85%（红色预警）</span>

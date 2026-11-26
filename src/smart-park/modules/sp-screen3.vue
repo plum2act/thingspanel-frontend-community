@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S3_CHART, S3_ENERGY_ROWS } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen3' })
 
 const AX = {
@@ -57,21 +59,9 @@ const fmt = (n: number) => n.toLocaleString('zh-CN', { minimumFractionDigits: 1,
 
     <div class="sp-toolbar">
       <label>时间维度</label>
-      <select class="sp-sel">
-        <option>实时（当前电能）</option>
-        <option>今日</option>
-        <option>本月累计</option>
-        <option>上月</option>
-        <option>本年累计</option>
-      </select>
+      <SpSelect :options="['实时（当前电能）', '今日', '本月累计', '上月', '本年累计']" />
       <label>数据项</label>
-      <select class="sp-sel">
-        <option>正向有功总电能</option>
-        <option>组合有功总电能</option>
-        <option>反向有功总电能</option>
-        <option>无功总电能</option>
-        <option>分相电能</option>
-      </select>
+      <SpSelect :options="['正向有功总电能', '组合有功总电能', '反向有功总电能', '无功总电能', '分相电能']" />
       <button class="sp-btn">查询</button>
       <button class="sp-btn ghost">导出 Excel</button>
       <span class="sp-tip-r">费率：尖/峰/平/谷；一次值 = 二次值 × CT变比</span>

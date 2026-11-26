@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S6_PROTECTION_ROWS, S6_STATUS_CHART, S6_TYPE_CHART } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen6' })
 
 const AX = {
@@ -67,22 +69,9 @@ const alarms = [
 
     <div class="sp-toolbar">
       <label>告警级别</label>
-      <select class="sp-sel">
-        <option>全部</option>
-        <option>紧急（故障跳闸）</option>
-        <option>重要（保护告警）</option>
-        <option>一般（预警）</option>
-      </select>
+      <SpSelect :options="['全部', '紧急（故障跳闸）', '重要（保护告警）', '一般（预警）']" />
       <label>告警类型</label>
-      <select class="sp-sel">
-        <option>全部</option>
-        <option>短路</option>
-        <option>过载</option>
-        <option>三相不平衡</option>
-        <option>过压/低压</option>
-        <option>接地</option>
-        <option>断零/缺相</option>
-      </select>
+      <SpSelect :options="['全部', '短路', '过载', '三相不平衡', '过压/低压', '接地', '断零/缺相']" />
       <label>时间</label>
       <input
         type="date"

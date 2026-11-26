@@ -5,6 +5,8 @@
 import { useEcharts } from '@/hooks/chart/use-echarts'
 import { S5_KPIS, S5_PIE, S5_RANK, S5_STACK, S5_TREND } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen5' })
 
 const AX = {
@@ -96,18 +98,9 @@ const { domRef: rankDom } = useEcharts(() => ({
 
     <div class="sp-toolbar">
       <label>统计对象</label>
-      <select class="sp-sel">
-        <option>分路</option>
-        <option>建筑</option>
-        <option>工序/车间</option>
-        <option>租户</option>
-      </select>
+      <SpSelect :options="['分路', '建筑', '工序/车间', '租户']" />
       <label>统计周期</label>
-      <select class="sp-sel">
-        <option>日</option>
-        <option>月</option>
-        <option>年</option>
-      </select>
+      <SpSelect :options="['日', '月', '年']" />
       <label>时间范围</label>
       <input
         type="date"

@@ -5,6 +5,8 @@
    ============================================================ */
 import { S2_SELECTED_DEVICE, S2_TRANSFORMERS, S2_FEEDERS } from '../sp-design-data'
 
+import SpSelect from './sp-select.vue'
+
 defineOptions({ name: 'SpScreen2' })
 
 const FEEDER_COLORS: Record<string, string> = {
@@ -29,15 +31,9 @@ const FEEDER_COLORS: Record<string, string> = {
 
     <div class="sp-toolbar">
       <label>配电房</label>
-      <select class="sp-sel">
-        <option>1# 配电房</option>
-        <option>2# 配电房</option>
-      </select>
+      <SpSelect :options="['1# 配电房', '2# 配电房']" />
       <label>电压等级</label>
-      <select class="sp-sel">
-        <option>0.4kV 低压系统</option>
-        <option>10kV 高压系统</option>
-      </select>
+      <SpSelect :options="['0.4kV 低压系统', '10kV 高压系统']" />
       <button class="sp-btn">刷新单线图</button>
       <a href="#sp-s3"><button class="sp-btn ghost">查看分路详情</button></a>
       <span class="sp-tip-r">遥信状态字 <code>04-CC-30-01</code> BIT0~BITn 对应 DI1/DI2 开关量采集</span>
